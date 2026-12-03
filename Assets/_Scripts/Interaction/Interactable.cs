@@ -6,12 +6,33 @@ public class Interactable : MonoBehaviour, IInteractable
 
     private void Start()
     {
-        interaction = GetComponent<Interaction>();
+        CacheInteraction();
+    }
+
+    //Grabs the interaction if we dont have it yet (just incase this gets called before Start)
+    private void CacheInteraction()
+    {
+        if (interaction == null)
+        {
+            interaction = GetComponent<Interaction>();
+        }
+    }
+
+    //called by interactor.cs to figure out which object along the ray to use
+    public bool CanInteract(Player player)
+    {
+        CacheInteraction();
+
+        if (interaction == null) return false;
+
+        return interaction.CanInteract(player);
     }
 
     //called by interactor.cs
     public void Interact(Player player)
     {
+        CacheInteraction();
+
         if (interaction == null)
         {
             Debug.LogWarning($"{gameObject.name} has Interactable.cs but no Interaction component.");

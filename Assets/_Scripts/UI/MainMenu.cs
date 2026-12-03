@@ -33,14 +33,12 @@ public class MainMenu : MonoBehaviour
 
     public void ExitGame()
     {
-        if (UnityEditor.EditorApplication.isPlaying)
-        {
-            UnityEditor.EditorApplication.isPlaying = false;
-        }
-        else
-        {
-            Application.Quit();
-        }
+#if UNITY_EDITOR
+        //Editor code has to be wrapped like this or the build wont work
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
         
     }
 

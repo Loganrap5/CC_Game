@@ -15,6 +15,7 @@ MonoBehaviour:
   itemName: Burnt Patty
   obj: {fileID: 3107080217077861629, guid: 7d942a1efe3bca9429483d056103f190, type: 3}
   index: 3
+  qualityCap: 0.2
   placingSFX:
     Guid:
       Data1: -1726425391

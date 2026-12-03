@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
@@ -39,7 +38,7 @@ public class MultiplayerManager : MonoBehaviour
         else
         {
             //DEBUG TESTING
-            player.name = names[Random.Range(1, 3)];
+            player.name = names[Random.Range(0, names.Count)];  //Max number is never picked, so (1, 3) only ever gave Mason or Morgan
             //DEBUG TESTING
 
             //Otherwise add to list.

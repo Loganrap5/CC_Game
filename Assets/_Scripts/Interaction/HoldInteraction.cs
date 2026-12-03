@@ -11,9 +11,18 @@ public class HoldInteraction : Interaction
     public Player player;
     public bool interacting;
 
+    //Optional. Lets the station decide how long to hold right when the player starts holding
+    //(instant when placing an ingredient, longer when cooking)
+    public System.Func<Player, float> requiredTimeProvider;
+
     public override void StartInteraction(Player _player)
     {
         this.player = _player;
+
+        if (requiredTimeProvider != null)
+        {
+            requiredTime = requiredTimeProvider(_player);
+        }
 
         timer = 0f;
         interacting = true;

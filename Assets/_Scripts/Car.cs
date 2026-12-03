@@ -1,11 +1,26 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Car : MonoBehaviour
 {
-    //Possibly contain order for car with condition to meet. 
+    //Order the car wants, GameManager picks one when the car spawns.
+    [Tooltip("Overwritten by GameManager if it has Possible Orders.")]
+    public CustomerOrder order = new CustomerOrder();
 
-    public Item order;
+    [HideInInspector] public GameManager manager;   //Set by GameManager when the car spawns
+
+    [Header("Reactions")]
+    [Tooltip("If true, the customer takes the wrong dish (scores 0). If false, they refuse it.")]
+    public bool acceptWrongDish = true;
+
+    [Tooltip("Quality at or above this plays the happy animation.")]
+    [Range(0f, 1f)] public float happyThreshold = 0.6f;
+
+    public string happyTrigger = "Fulfilled";
+    public string unhappyTrigger = "Fulfilled";     //Change once you have an unhappy animation
+
+    public float lastScore;                         //0 - 1, just for debugging
 
     private PressInteraction interaction;
 
@@ -13,7 +28,7 @@ public class Car : MonoBehaviour
 
     public bool foodDelivered = false;
 
-    //Set manually for now from NPC to car. for now 
+    //Set manually for now from NPC to car. for now
     public Animator animator;
 
     private void Start()
@@ -22,43 +37,80 @@ public class Car : MonoBehaviour
 
         interaction.OnComplete += DeliverFood;
 
-        animator = GetComponentInChildren<Animator>();
+        //Only lets the player interact if they have food and havent already delivered
+        interaction.canInteractCheck = CanTakeOrder;
 
-        // tttttt
+        animator = GetComponentInChildren<Animator>();
+    }
+
+    private bool CanTakeOrder(Player p)
+    {
+        return p.carriedItem != null && !foodDelivered;
     }
 
     public void DeliverFood()
     {
-        //check if proper item is whats being given.
+        //Already got their food
+        if (foodDelivered) return;
 
-        Debug.Log(interaction.player.name);
+        Player player = interaction.player;
 
-        if (interaction.player.carriedItem == null)
+        if (player == null || player.carriedItem == null)
         {
             Debug.Log("No item held!");
             return;
         }
 
-        Item carriedItem = interaction.player.carriedItem.GetComponent<Item>();
+        Item carriedItem = player.carriedItem.GetComponent<Item>();
 
-        if (carriedItem != order)
+        if (carriedItem == null) return;
+
+        //Check if its the right dish (burger for a burger order etc)
+        bool rightDish = order != null && order.recipe != null && carriedItem.itemData == order.recipe.result;
+
+        if (!rightDish && !acceptWrongDish)
         {
             Debug.Log("Carrying incorrect item!");
             return;
         }
 
-        //If you are holding something and have the correct item.
+        //Wrong dish gets 0, right dish gets scored on how close it is to what they wanted
+        float quality = 0f;
+
+        if (rightDish && manager != null)
+        {
+            List<ItemSO> wanted = order.GetWantedIngredients(manager.ingredientFamilies);
+
+            quality = manager.ScoreDish(wanted, player.carriedIngredients);
+        }
+
+        lastScore = quality;
 
         //Remove item from inventory
-        interaction.player.carriedItem = null;
+        player.carriedItem = null;
+        player.carriedIngredients = new List<ItemSO>();
+
+        //Send the score to the game manager
+        if (manager != null)
+        {
+            manager.RecordOrder(quality);
+        }
 
         //Get car to leave - in this case setting foodDeliviered to true as GameManager handles the logic
         foodDelivered = true;
 
-        animator.SetTrigger("Fulfilled");
+        //Happy or unhappy animation depending on the score
+        string trigger = unhappyTrigger;
 
-        //Add any conditions (money, bonus etc)
+        if (quality >= happyThreshold)
+        {
+            trigger = happyTrigger;
+        }
 
+        if (animator != null && !string.IsNullOrEmpty(trigger))
+        {
+            animator.SetTrigger(trigger);
+        }
     }
 
 
@@ -75,7 +127,7 @@ public class Car : MonoBehaviour
             //Move car slowly towards the windows position.
             transform.position = Vector3.MoveTowards(transform.position, loc.position, carSpeed * Time.deltaTime);
 
-            yield return null; 
+            yield return null;
 
         }
 
@@ -85,7 +137,7 @@ public class Car : MonoBehaviour
     }
 
     private void OnDestroy()
-    { 
+    {
         if (interaction != null)
         {
             interaction.OnComplete -= DeliverFood;

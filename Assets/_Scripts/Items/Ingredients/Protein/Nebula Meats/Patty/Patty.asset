@@ -15,6 +15,7 @@ MonoBehaviour:
   itemName: Patty
   obj: {fileID: 6899314256780718873, guid: 4c1da48936e259c4cac0003a45c3bf99, type: 3}
   index: 0
+  qualityCap: 0.1
   placingSFX:
     Guid:
       Data1: -1726425391

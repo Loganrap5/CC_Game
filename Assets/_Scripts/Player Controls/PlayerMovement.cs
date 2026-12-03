@@ -57,9 +57,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnInteract(InputAction.CallbackContext context)
     {
-        //Setting the Interact function to whatever button is set for it. 
-        interactor.InteractEvent();
-
+        //Only start when pressed and cancel when let go.
+        //Calling InteractEvent every time made one press go off 2-3 times
         if (context.started)
         {
             interactor.InteractEvent();

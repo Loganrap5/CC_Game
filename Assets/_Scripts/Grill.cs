@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using UnityEngine;
 //using UnityEngine.UIElements;
 using System.Collections;
@@ -52,6 +51,14 @@ public class Grill : MonoBehaviour
         interaction = GetComponent<PressInteraction>();
 
         interaction.OnComplete += PlaceItemOnGrill;
+
+        //Only usable to place something on an empty grill. Empty hands go straight to the meat instead
+        interaction.canInteractCheck = CanUseGrill;
+    }
+
+    private bool CanUseGrill(Player p)
+    {
+        return p.carriedItem != null && !populated;
     }
 
     private void Update()

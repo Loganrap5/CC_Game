@@ -1484,6 +1484,7 @@ MonoBehaviour:
   name: 
   playerIndex: 0
   carriedItem: {fileID: 0}
+  carriedIngredients: []
   isHoldingDown: 0
   movement: {fileID: 0}
   eyes: {fileID: 2124837161917467087}
@@ -1501,7 +1502,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactor
   interactorSource: {fileID: 2124837161917467087}
-  interactRange: 15
+  interactRange: 22.5
 --- !u!143 &8327336340432952773
 CharacterController:
   m_ObjectHideFlags: 0

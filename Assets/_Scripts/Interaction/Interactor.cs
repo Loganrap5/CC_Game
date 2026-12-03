@@ -25,22 +25,40 @@ public class Interactor : MonoBehaviour
         player = GetComponent<Player>();
     }
 
-
     public void InteractEvent()
     {
         Ray r = new Ray(interactorSource.position, interactorSource.forward);
 
-        if (Physics.Raycast(r, out RaycastHit hitInfo, interactRange))
+        //Grab everything along the ray, closest first, and use the first thing that makes sense right now.
+        //Example - empty hands skip a stations place box and grab the ingredient sitting in it
+        RaycastHit[] hits = Physics.RaycastAll(r, interactRange);
+        System.Array.Sort(hits, CompareDistance);
+
+        foreach (RaycastHit hit in hits)
         {
-            if (hitInfo.collider.TryGetComponent(out Interactable interactable))
+            if (hit.collider.TryGetComponent(out Interactable interactable))
             {
+                if (!interactable.CanInteract(player))
+                    continue;   //Cant use it right now, check whats behind it
+
                 currentInteractable = interactable;
                 interacting = true;
 
                 currentInteractable.Interact(player);
+                return;
             }
-        }
 
+            //Solid object with nothing to interact with blocks the ray (so no interacting through walls)
+            //Trigger zones get ignored
+            if (!hit.collider.isTrigger)
+                return;
+        }
+    }
+
+    //Used to sort the raycast hits from closest to farthest
+    private int CompareDistance(RaycastHit a, RaycastHit b)
+    {
+        return a.distance.CompareTo(b.distance);
     }
 
     private void Update()
@@ -61,5 +79,4 @@ public class Interactor : MonoBehaviour
         currentInteractable = null;
         interacting = false;
     }
-
 }

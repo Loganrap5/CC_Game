@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
@@ -34,6 +33,9 @@ public class CuttingBoard : MonoBehaviour
 
         interaction.OnComplete += PlaceItemOnBoard;
 
+        //Tells the Interactor when the board can be used
+        interaction.canInteractCheck = CanUseBoard;
+
         canvas.gameObject.SetActive(false);
     }
 
@@ -52,6 +54,29 @@ public class CuttingBoard : MonoBehaviour
         {
             canvas.gameObject.SetActive(false);
         }
+    }
+
+    //True when theres an ingredient on the board that still has another cut stage to go
+    public bool CanCut
+    {
+        get
+        {
+            if (!populated || currentCuttingData == null) return false;
+
+            return index < currentCuttingData.meatStages.Count - 1;
+        }
+    }
+
+    //Carrying something - only usable if the board is empty (to place it)
+    //Empty hands - only usable if theres something left to cut
+    private bool CanUseBoard(Player p)
+    {
+        if (p.carriedItem != null)
+        {
+            return !populated;
+        }
+
+        return CanCut;
     }
 
     public void PlaceItemOnBoard()
@@ -96,7 +121,7 @@ public class CuttingBoard : MonoBehaviour
         }
         else if(populated)
         {
-            if (index == currentCuttingData.meatStages.Count - 1) return;
+            if (!CanCut) return;
             //Spawn next type until complete.
             index++;
 
