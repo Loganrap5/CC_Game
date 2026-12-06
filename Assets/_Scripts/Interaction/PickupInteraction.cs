@@ -18,7 +18,7 @@ public class PickupInteraction : Interaction
     private CuttingBoard cuttingBoard;
 
     [Tooltip("On a cutting board: release faster than this to pick up. Hold longer to cut.")]
-    public float tapTime = 0.25f;
+    public float tapTime = 0.35f;
 
     private Player holdingPlayer;
     private float holdTimer;

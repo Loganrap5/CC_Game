@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEngine.UI;
 
 
 public class GameManager : MonoBehaviour
@@ -43,6 +44,28 @@ public class GameManager : MonoBehaviour
 
     [Header("UI")]
     public TMP_Text scoreText;
+    public TMP_Text orderText; //debug
+    public TMP_Text carsHelpedText;
+
+    [Header("Day Settings")]
+    [Tooltip("How long after the scene starts before the first car shows up.")]
+    public float firstCarDelay = 5f;
+
+    [Tooltip("How many cars come in before the day is over.")]
+    public int carsPerDay = 5;
+
+    [Tooltip("Wait between one car leaving and the next one showing up. 0 = right away.")]
+    public float timeBetweenCars = 0f;
+
+    public int carsHelped;
+    private bool dayStarted = false;
+
+    [Header("Star Rating UI")]
+    [Tooltip("The 5 star images, in order from left to right.")]
+    public Image[] starImages = new Image[5];
+    public Sprite fullStar;
+    public Sprite halfStar;
+    public Sprite emptyStar;
 
 
     //Points earned compared to points possible, out of 5. Rounded to the nearest half star (probably should change quarter star for more accurate scoring).
@@ -54,7 +77,7 @@ public class GameManager : MonoBehaviour
 
             float ratio = pointsEarned / (float)totalPointsAvailable;
 
-            //Floor(x + 0.5) always rounds .5 up. Mathf.Round rounds .5 to the nearest even number (6.5 -> 6) so dont use that
+            
             float stars = Mathf.Floor(ratio * 10f + 0.5f) / 2f;
 
             return Mathf.Clamp(stars, 0f, 5f);
@@ -64,6 +87,9 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         UpdateScoreText();
+
+        //Start the day as soon as the scene loads
+        StartCoroutine(DayRoutine());
     }
 
     //Gives back 0 - 1 for how close the dish is to what the customer wanted
@@ -90,24 +116,94 @@ public class GameManager : MonoBehaviour
 
     private void UpdateScoreText()
     {
+        UpdateStars();
+
         if (scoreText == null) return;
 
         scoreText.text = "Total Score: " + StarRating.ToString("0.#") + "/5";
+    }
+
+    //Swaps each star image to full, half or empty based on the rating
+    private void UpdateStars()
+    {
+        float rating = StarRating;
+
+        for (int i = 0; i < starImages.Length; i++)
+        {
+            if (starImages[i] == null)
+                continue;
+
+            //How much of this star is earned. Example - rating 3.5 gives star 4 (i = 3) a value of 0.5 so its a half star
+            float starValue = rating - i;
+
+            if (starValue >= 1f)
+            {
+                starImages[i].sprite = fullStar;
+            }
+            else if (starValue >= 0.5f)
+            {
+                starImages[i].sprite = halfStar;
+            }
+            else
+            {
+                starImages[i].sprite = emptyStar;
+            }
+        }
     }
 
     //Debugging
     [ContextMenu("Start Game")]
     public void StartGame()
     {
-        StartCoroutine(SpawnCarRoutine());
+        StartCoroutine(DayRoutine());
     }
 
-    private void OnTriggerEnter(Collider other)
+    //Runs the whole day. Waits a bit, then sends cars in one at a time until all of them are helped.
+    public IEnumerator DayRoutine()
     {
-        if(other.gameObject.CompareTag("Player"))
+        //Day already going, dont start a second one
+        if (dayStarted) yield break;
+
+        dayStarted = true;
+        carsHelped = 0;
+        UpdateCarsHelpedText();
+
+        yield return new WaitForSeconds(firstCarDelay);
+
+        for (int i = 0; i < carsPerDay; i++)
         {
-            StartGame();
+            //Waits here until this car is served and gone before the next one comes
+            yield return StartCoroutine(SpawnCarRoutine());
+
+            carsHelped++;
+            UpdateCarsHelpedText();
+
+            //Small break before the next car (skipped after the last one)
+            if (i < carsPerDay - 1 && timeBetweenCars > 0f)
+            {
+                yield return new WaitForSeconds(timeBetweenCars);
+            }
         }
+
+        //Day is done, clear the order off the screen
+        if (orderText != null)
+        {
+            orderText.text = "";
+        }
+
+        EndDay();
+    }
+
+    private void UpdateCarsHelpedText()
+    {
+        if (carsHelpedText == null) return;
+
+        carsHelpedText.text = carsHelped + "/" + carsPerDay + " cars helped";
+    }
+
+    private void EndDay()
+    {
+        Debug.Log("Day over! " + carsHelped + " cars helped. Final rating: " + StarRating + " stars");
     }
 
     //Simple car loop
@@ -124,6 +220,12 @@ public class GameManager : MonoBehaviour
         if (possibleOrders.Count > 0)
         {
             _car.order = possibleOrders[Random.Range(0, possibleOrders.Count)];
+        }
+
+        //Show the order on screen
+        if (orderText != null && _car.order != null)
+        {
+            orderText.text = _car.order.Describe();
         }
 
         if (_car.order != null)

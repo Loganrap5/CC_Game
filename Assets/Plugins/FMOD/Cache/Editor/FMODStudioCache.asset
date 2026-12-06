@@ -71,7 +71,7 @@ MonoBehaviour:
   Path: CosmicCravingsFMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639319188525526094
+  lastModified: 639321048190914143
   FileSizes:
   - Name: Desktop
     Value: 6050336
@@ -302,7 +302,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: 7540292967650108511}
   cacheVersion: 131858
-  cacheTime: 639319188525536092
+  cacheTime: 639321048190914143
   SerializableEventsDict:
   - key: event:/Music/Music System
     index: 0
@@ -559,7 +559,7 @@ MonoBehaviour:
   Path: CosmicCravingsFMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639319188525536092
+  lastModified: 639321048190914143
   FileSizes:
   - Name: Desktop
     Value: 1548

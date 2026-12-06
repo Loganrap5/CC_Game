@@ -142,7 +142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91be763cb94c90d42850d541ccd61a3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupInteraction
-  tapTime: 0.1
+  tapTime: 0.35
   itemPickup:
     Guid:
       Data1: -2085865302
