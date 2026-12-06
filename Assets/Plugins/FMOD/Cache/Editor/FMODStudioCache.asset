@@ -27,6 +27,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 240
+--- !u!114 &-6004707600045118290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/New Order
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UI/New Order
+  Guid:
+    Data1: -540295770
+    Data2: 1174781843
+    Data3: -2008887121
+    Data4: 1269070894
+  Banks:
+  - {fileID: -4977907771567204158}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1387
 --- !u!114 &-5375351179365396144
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71,10 +98,10 @@ MonoBehaviour:
   Path: CosmicCravingsFMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639321654433608765
+  lastModified: 639321675167317204
   FileSizes:
   - Name: Desktop
-    Value: 6168000
+    Value: 6244576
   Exists: 1
 --- !u!114 &-4853021387591427294
 MonoBehaviour:
@@ -354,14 +381,15 @@ MonoBehaviour:
   - {fileID: -2311563158873134958}
   - {fileID: -445353661957580572}
   - {fileID: 724772212291271846}
-  - {fileID: 6162658420557057444}
+  - {fileID: 4961524777600552275}
+  - {fileID: -6004707600045118290}
   EditorParameters: []
   MasterBanks:
   - {fileID: -4977907771567204158}
   StringsBanks:
   - {fileID: 7540292967650108511}
   cacheVersion: 131858
-  cacheTime: 639321654433628820
+  cacheTime: 639321675167343359
   SerializableEventsDict:
   - key: event:/Music/Music System
     index: 0
@@ -401,8 +429,10 @@ MonoBehaviour:
     index: 17
   - key: event:/UI/Star Rating
     index: 18
-  - key: event:/UI/Customer Ordering
+  - key: event:/UI/Car Honk
     index: 19
+  - key: event:/UI/New Order
+    index: 20
 --- !u!114 &269045308435630600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -537,7 +567,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
+  Length: 1850
 --- !u!114 &1671692949129137828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -643,6 +673,33 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
+--- !u!114 &4961524777600552275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Car Honk
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UI/Car Honk
+  Guid:
+    Data1: 2000427231
+    Data2: 1338566454
+    Data3: 1549453223
+    Data4: 1369058098
+  Banks:
+  - {fileID: -4977907771567204158}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 412
 --- !u!114 &5387879613840435909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -667,33 +724,6 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
---- !u!114 &6162658420557057444
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/Customer Ordering
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/UI/Customer Ordering
-  Guid:
-    Data1: 2000427231
-    Data2: 1338566454
-    Data3: 1549453223
-    Data4: 1369058098
-  Banks:
-  - {fileID: -4977907771567204158}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &7540292967650108511
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -709,8 +739,8 @@ MonoBehaviour:
   Path: CosmicCravingsFMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639321654433628820
+  lastModified: 639321675167343359
   FileSizes:
   - Name: Desktop
-    Value: 1794
+    Value: 1826
   Exists: 1

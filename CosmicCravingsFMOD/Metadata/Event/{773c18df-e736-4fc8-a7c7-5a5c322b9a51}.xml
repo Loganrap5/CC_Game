@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{773c18df-e736-4fc8-a7c7-5a5c322b9a51}">
 		<property name="name">
-			<value>Customer Ordering</value>
+			<value>Car Honk</value>
 		</property>
 		<property name="outputFormat">
 			<value>0</value>
@@ -60,6 +60,9 @@
 	<object class="EventAutomatableProperties" id="{7f5a9b69-586c-43b8-a0dd-ad8a19456b1f}" />
 	<object class="MarkerTrack" id="{4a6fac8c-0bfa-47b2-a9f6-358cdfa8e208}" />
 	<object class="GroupTrack" id="{d48e59c6-6994-42e3-ae3e-377e5625dac5}">
+		<relationship name="modules">
+			<destination>{d3e7d6f8-7a3d-44eb-9916-e16bfb993338}</destination>
+		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{119d3dd1-a16c-4090-a23c-d405fb0795d5}</destination>
 		</relationship>
@@ -69,7 +72,11 @@
 			<destination>{8d9b4cd9-3d8e-44ce-8d55-079e3951891e}</destination>
 		</relationship>
 	</object>
-	<object class="Timeline" id="{cb879cd4-efc2-48d8-b2aa-6a560f27d8db}" />
+	<object class="Timeline" id="{cb879cd4-efc2-48d8-b2aa-6a560f27d8db}">
+		<relationship name="modules">
+			<destination>{d3e7d6f8-7a3d-44eb-9916-e16bfb993338}</destination>
+		</relationship>
+	</object>
 	<object class="EventMixerMaster" id="{0d47133f-c460-4b01-842e-9a31a542141a}">
 		<relationship name="effectChain">
 			<destination>{d1ea7182-8490-4841-bad7-d00050142381}</destination>
@@ -87,6 +94,14 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{59ab85b6-de19-4b10-92d9-1cfb736c8fde}" />
+	<object class="SingleSound" id="{d3e7d6f8-7a3d-44eb-9916-e16bfb993338}">
+		<property name="length">
+			<value>0.41258333333333336</value>
+		</property>
+		<relationship name="audioFile">
+			<destination>{5c5eb3c5-7c6e-428d-b5bd-7d7afe204051}</destination>
+		</relationship>
+	</object>
 	<object class="EventMixerGroup" id="{119d3dd1-a16c-4090-a23c-d405fb0795d5}">
 		<property name="name">
 			<value>Audio 1</value>
