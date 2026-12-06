@@ -71,10 +71,10 @@ MonoBehaviour:
   Path: CosmicCravingsFMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639321625163907243
+  lastModified: 639321654433608765
   FileSizes:
   - Name: Desktop
-    Value: 6141920
+    Value: 6168000
   Exists: 1
 --- !u!114 &-4853021387591427294
 MonoBehaviour:
@@ -130,6 +130,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 110
+--- !u!114 &-2311563158873134958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Button Hover
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UI/Button Hover
+  Guid:
+    Data1: -938697193
+    Data2: 1126424379
+    Data3: 1831798433
+    Data4: 658350296
+  Banks:
+  - {fileID: -4977907771567204158}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 102
 --- !u!114 &-1947403757884793787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -238,6 +265,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 240
+--- !u!114 &-445353661957580572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Button Click
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UI/Button Click
+  Guid:
+    Data1: 1765598802
+    Data2: 1222146282
+    Data3: -953481851
+    Data4: -1233402730
+  Banks:
+  - {fileID: -4977907771567204158}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 580
 --- !u!114 &-34915931699511741
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297,13 +351,17 @@ MonoBehaviour:
   - {fileID: 556930666039181734}
   - {fileID: 1671692949129137828}
   - {fileID: 382045475778166090}
+  - {fileID: -2311563158873134958}
+  - {fileID: -445353661957580572}
+  - {fileID: 724772212291271846}
+  - {fileID: 6162658420557057444}
   EditorParameters: []
   MasterBanks:
   - {fileID: -4977907771567204158}
   StringsBanks:
   - {fileID: 7540292967650108511}
   cacheVersion: 131858
-  cacheTime: 639321625163927377
+  cacheTime: 639321654433628820
   SerializableEventsDict:
   - key: event:/Music/Music System
     index: 0
@@ -337,6 +395,14 @@ MonoBehaviour:
     index: 14
   - key: event:/Player/Chopping
     index: 15
+  - key: event:/UI/Button Hover
+    index: 16
+  - key: event:/UI/Button Click
+    index: 17
+  - key: event:/UI/Star Rating
+    index: 18
+  - key: event:/UI/Customer Ordering
+    index: 19
 --- !u!114 &269045308435630600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -445,6 +511,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 300
+--- !u!114 &724772212291271846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Star Rating
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UI/Star Rating
+  Guid:
+    Data1: -771809947
+    Data2: 1176229401
+    Data3: 853874359
+    Data4: 1013090545
+  Banks:
+  - {fileID: -4977907771567204158}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &1671692949129137828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -574,6 +667,33 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
+--- !u!114 &6162658420557057444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Customer Ordering
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UI/Customer Ordering
+  Guid:
+    Data1: 2000427231
+    Data2: 1338566454
+    Data3: 1549453223
+    Data4: 1369058098
+  Banks:
+  - {fileID: -4977907771567204158}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &7540292967650108511
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -589,8 +709,8 @@ MonoBehaviour:
   Path: CosmicCravingsFMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639321625163927377
+  lastModified: 639321654433628820
   FileSizes:
   - Name: Desktop
-    Value: 1598
+    Value: 1794
   Exists: 1
