@@ -71,10 +71,10 @@ MonoBehaviour:
   Path: CosmicCravingsFMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639321048190914143
+  lastModified: 639321625163907243
   FileSizes:
   - Name: Desktop
-    Value: 6050336
+    Value: 6141920
   Exists: 1
 --- !u!114 &-4853021387591427294
 MonoBehaviour:
@@ -296,13 +296,14 @@ MonoBehaviour:
   - {fileID: -2618255240244612378}
   - {fileID: 556930666039181734}
   - {fileID: 1671692949129137828}
+  - {fileID: 382045475778166090}
   EditorParameters: []
   MasterBanks:
   - {fileID: -4977907771567204158}
   StringsBanks:
   - {fileID: 7540292967650108511}
   cacheVersion: 131858
-  cacheTime: 639321048190914143
+  cacheTime: 639321625163927377
   SerializableEventsDict:
   - key: event:/Music/Music System
     index: 0
@@ -334,6 +335,8 @@ MonoBehaviour:
     index: 13
   - key: event:/Cooking/Cooking Done
     index: 14
+  - key: event:/Player/Chopping
+    index: 15
 --- !u!114 &269045308435630600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -361,6 +364,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 9000
+--- !u!114 &382045475778166090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Player/Chopping
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Player/Chopping
+  Guid:
+    Data1: 728762215
+    Data2: 1202661091
+    Data3: -469410429
+    Data4: 613278517
+  Banks:
+  - {fileID: -4977907771567204158}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &391358684401195236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -559,8 +589,8 @@ MonoBehaviour:
   Path: CosmicCravingsFMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639321048190914143
+  lastModified: 639321625163927377
   FileSizes:
   - Name: Desktop
-    Value: 1548
+    Value: 1598
   Exists: 1

@@ -2092,6 +2092,7 @@ GameObject:
   - component: {fileID: 7486585964378456156}
   - component: {fileID: 8807206017179900947}
   - component: {fileID: 1435644216038690779}
+  - component: {fileID: 175031037041454631}
   m_Layer: 8
   m_Name: BeepRigFinish
   m_TagString: Untagged
@@ -2157,6 +2158,27 @@ MonoBehaviour:
       Data3: -1570912066
       Data4: -1018595076
     Path: event:/Player/Footstep
+--- !u!114 &175031037041454631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6020842398916376175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fca62718b5317a40832e762094f83b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimatiorAudio
+  choppingSound:
+    Guid:
+      Data1: 728762215
+      Data2: 1202661091
+      Data3: -469410429
+      Data4: 613278517
+    Path: event:/Player/Chopping
+  animator: {fileID: 8807206017179900947}
+  choppingStateName: Beep_Chopping
 --- !u!1 &6368249836085435050
 GameObject:
   m_ObjectHideFlags: 0
