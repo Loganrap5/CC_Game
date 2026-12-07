@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
+using FMODUnity;
 
 
 public class GameManager : MonoBehaviour
@@ -67,6 +68,10 @@ public class GameManager : MonoBehaviour
     public Sprite halfStar;
     public Sprite emptyStar;
 
+    //FMOD
+    [Header("FMOD Sounds")]
+    [SerializeField] private EventReference orderPopupSound;
+    [SerializeField] private EventReference starRatingSound;
 
     //Points earned compared to points possible, out of 5. Rounded to the nearest half star (probably should change quarter star for more accurate scoring).
     public float StarRating
@@ -92,6 +97,18 @@ public class GameManager : MonoBehaviour
         StartCoroutine(DayRoutine());
     }
 
+    // Play order popup sound
+    private void PlayOrderPopupSound()
+    {
+        RuntimeManager.PlayOneShot(orderPopupSound);
+    }
+
+    // Play star rating sound
+    private void PlayStarRatingSound()
+    {
+        RuntimeManager.PlayOneShot(starRatingSound);
+    }
+
     //Gives back 0 - 1 for how close the dish is to what the customer wanted
     public float ScoreDish(List<ItemSO> wanted, List<ItemSO> madeWith)
     {
@@ -103,6 +120,8 @@ public class GameManager : MonoBehaviour
     //Car calls this once the food is handed over. Quality is 0 - 1
     public void RecordOrder(float quality)
     {
+        float previousRating = StarRating;
+
         int earned = Mathf.RoundToInt(Mathf.Clamp01(quality) * pointsPerOrder);
 
         totalPointsAvailable += pointsPerOrder;
@@ -112,6 +131,12 @@ public class GameManager : MonoBehaviour
         Debug.Log("Order scored " + earned + "/" + pointsPerOrder + ". Running total " + pointsEarned + "/" + totalPointsAvailable + " = " + StarRating + " stars");
 
         UpdateScoreText();
+
+        // Only play sound if the star rating actually changes
+        if (!Mathf.Approximately(previousRating, StarRating))
+        {
+            PlayStarRatingSound();
+        }
     }
 
     private void UpdateScoreText()
@@ -226,6 +251,9 @@ public class GameManager : MonoBehaviour
         if (orderText != null && _car.order != null)
         {
             orderText.text = _car.order.Describe();
+
+            // Play popup sound
+            PlayOrderPopupSound();
         }
 
         if (_car.order != null)

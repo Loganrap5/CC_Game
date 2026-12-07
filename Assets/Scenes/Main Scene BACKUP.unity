@@ -12451,6 +12451,20 @@ MonoBehaviour:
   fullStar: {fileID: 21300000, guid: d9e51afed2697e74392a395bd184145a, type: 3}
   halfStar: {fileID: 21300000, guid: 325be36c4b8458344adc557cb59e6557, type: 3}
   emptyStar: {fileID: 21300000, guid: 1fd81a1905291e545b7d356a925ffbca, type: 3}
+  orderPopupSound:
+    Guid:
+      Data1: -540295770
+      Data2: 1174781843
+      Data3: -2008887121
+      Data4: 1269070894
+    Path: event:/UI/New Order
+  starRatingSound:
+    Guid:
+      Data1: -771809947
+      Data2: 1176229401
+      Data3: 853874359
+      Data4: 1013090545
+    Path: event:/UI/Star Rating
 --- !u!4 &1546322996
 Transform:
   m_ObjectHideFlags: 0

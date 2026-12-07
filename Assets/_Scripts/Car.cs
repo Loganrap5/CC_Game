@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using FMODUnity;
 
 public class Car : MonoBehaviour
 {
@@ -31,6 +32,9 @@ public class Car : MonoBehaviour
     //Set manually for now from NPC to car. for now
     public Animator animator;
 
+    //FMOD
+    [SerializeField] private EventReference carHonk;
+
     private void Start()
     {
         interaction = GetComponentInChildren<PressInteraction>();
@@ -46,6 +50,11 @@ public class Car : MonoBehaviour
     private bool CanTakeOrder(Player p)
     {
         return p.carriedItem != null && !foodDelivered;
+    }
+
+    private void PlayCarHonk()
+    {
+        RuntimeManager.PlayOneShot(carHonk);
     }
 
     public void DeliverFood()
@@ -134,6 +143,7 @@ public class Car : MonoBehaviour
         //Set at the end to ensure correct placement.
         this.transform.position = loc.position;
 
+        PlayCarHonk();
     }
 
     private void OnDestroy()

@@ -1,0 +1,22 @@
+{e102d611-92e7-4485-946f-12c0b1556a4d} bank:/Master
+{791ff6c5-e39c-08c7-1226-983e40a66cd5} bank:/Master.strings
+{69c3f1ab-9038-48e3-93b0-e4cf1f7f060b} bus:/
+{1447ceee-c7ff-4e2b-8217-b4e03d4a6a78} bus:/Reverb
+{693cffc9-a425-4cd3-8ff6-5fc485349a5f} event:/Ambiance/Room Tone
+{650221ae-5140-4201-8039-35599fa0a91c} event:/Cooking/Cooking
+{9ba8cdfa-faef-4643-a212-e33b1a7e2575} event:/Cooking/Cooking Done
+{5c597e37-201c-4238-9357-7a475f5f326c} event:/Cooking/Hot Dog Placement
+{9918d6d1-c532-4c6e-a17f-3fc744c0e859} event:/Cooking/Meat Placement
+{a362b968-182e-4520-a9fb-4bf6d394335a} event:/Interactables/Drop Bread
+{a85eb925-bbb7-4b71-8692-3fbfd4b13f66} event:/Interactables/Drop Cheese
+{2b875740-2993-4ef2-abde-bca53266a9d4} event:/Interactables/Drop Meat
+{39b81391-f34b-4c9b-8ad5-aeb204125f76} event:/Interactables/Drop Meat Chunk
+{ff6f0e4c-e016-493d-a79e-df98d1a9e96d} event:/Interactables/Drop Potato
+{82939930-2507-4827-9778-d0b15a63aa35} event:/Interactables/Drop Veggie
+{99eacd3d-d1d8-471f-a776-beae5d53e140} event:/Interactables/Item Drop
+{83ac38aa-fb09-43fa-95e3-b07f4cc7e4bc} event:/Interactables/Item Pickup
+{19e338a8-3465-4150-be2e-897e7a4af693} event:/Music/Music System
+{2b700767-26e3-47af-835d-05e435e38d24} event:/Player/Chopping
+{af8e4171-ee31-4117-bec8-5da2fc7849c3} event:/Player/Footstep
+{f26251de-5aba-41d4-97d2-413b78ee84b7} parameter:/Music State
+{81a7db18-107b-4d3d-b747-c9d1771d5754} parameter:/Pause

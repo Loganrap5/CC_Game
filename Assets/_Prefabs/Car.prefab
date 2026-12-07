@@ -1083,9 +1083,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a74985cc2fd1c344a82ec9b2f20ca35e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Car
-  order: {fileID: 5564204988339005327, guid: 43c108609a778fc42a54e3247bd2fcf9, type: 3}
+  order:
+    recipe: {fileID: 0}
+    changes: []
+  manager: {fileID: 0}
+  acceptWrongDish: 1
+  happyThreshold: 0.6
+  happyTrigger: Fulfilled
+  unhappyTrigger: Fulfilled
+  lastScore: 0
   foodDelivered: 0
   animator: {fileID: 0}
+  carHonk:
+    Guid:
+      Data1: 2000427231
+      Data2: 1338566454
+      Data3: 1549453223
+      Data4: 1369058098
+    Path: event:/UI/Car Honk
 --- !u!114 &6753808044477909553
 MonoBehaviour:
   m_ObjectHideFlags: 0
