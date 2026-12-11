@@ -1,190 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-9164583705765624221
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Interactables/Item Drop
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Interactables/Item Drop
-  Guid:
-    Data1: -1712665283
-    Data2: 1193267672
-    Data3: -1363249497
-    Data4: 1088508765
-  Banks:
-  - {fileID: -4977907771567204158}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 240
---- !u!114 &-5375351179365396144
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Music/Music System
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Music/Music System
-  Guid:
-    Data1: 434321576
-    Data2: 1095775333
-    Data3: 2122919614
-    Data4: -1812575622
-  Banks:
-  - {fileID: -4977907771567204158}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: 5387879613840435909}
-  - {fileID: 4174194140711458891}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 306809
---- !u!114 &-4977907771567204158
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.bank
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
-  Path: CosmicCravingsFMOD/Build/Desktop/Master.bank
-  Name: Master
-  StudioPath: bank:/Master
-  lastModified: 639307613740000000
-  FileSizes:
-  - Name: Desktop
-    Value: 6050336
-  Exists: 1
---- !u!114 &-4853021387591427294
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Interactables/Drop Veggie
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Interactables/Drop Veggie
-  Guid:
-    Data1: -2104256208
-    Data2: 1210524935
-    Data3: -1311737705
-    Data4: 900359002
-  Banks:
-  - {fileID: -4977907771567204158}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 110
---- !u!114 &-2618255240244612378
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Interactables/Drop Bread
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Interactables/Drop Bread
-  Guid:
-    Data1: -1553811096
-    Data2: 1159731246
-    Data3: -162792535
-    Data4: 1513329875
-  Banks:
-  - {fileID: -4977907771567204158}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 110
---- !u!114 &-1947403757884793787
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Interactables/Drop Cheese
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Interactables/Drop Cheese
-  Guid:
-    Data1: -1470187227
-    Data2: 1265744823
-    Data3: -1086352762
-    Data4: 1715450324
-  Banks:
-  - {fileID: -4977907771567204158}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 140
---- !u!114 &-1797550393145094385
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Ambiance/Room Tone
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Ambiance/Room Tone
-  Guid:
-    Data1: 1765605321
-    Data2: 1288938533
-    Data3: -1000343921
-    Data4: 1603941509
-  Banks:
-  - {fileID: -4977907771567204158}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 60000
---- !u!114 &-1153557089802018277
+--- !u!114 &-9035104835552072738
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -203,7 +19,7 @@ MonoBehaviour:
     Data3: -1730175321
     Data4: 1844029905
   Banks:
-  - {fileID: -4977907771567204158}
+  - {fileID: 3552097185714181566}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -211,7 +27,27 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 110
---- !u!114 &-582049880382265176
+--- !u!114 &-8446126229709856094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: CosmicCravingsFMOD/Build/Desktop/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 639325837620000000
+  FileSizes:
+  - Name: Desktop
+    Value: 1548
+  Exists: 1
+--- !u!114 &-7380469302259604336
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -221,16 +57,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Interactables/Item Pickup
+  m_Name: event:/Interactables/Item Drop
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Interactables/Item Pickup
+  Path: event:/Interactables/Item Drop
   Guid:
-    Data1: -2085865302
-    Data2: 1140521737
-    Data3: 2142299029
-    Data4: -1125857460
+    Data1: -1712665283
+    Data2: 1193267672
+    Data3: -1363249497
+    Data4: 1088508765
   Banks:
-  - {fileID: -4977907771567204158}
+  - {fileID: 3552097185714181566}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -238,7 +74,115 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 240
---- !u!114 &-34915931699511741
+--- !u!114 &-5150470179594857851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Cooking/Meat Placement
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Cooking/Meat Placement
+  Guid:
+    Data1: -1726425391
+    Data2: 1282327858
+    Data3: -952139871
+    Data4: 1508425796
+  Banks:
+  - {fileID: 3552097185714181566}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 300
+--- !u!114 &-5147506630788825058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Interactables/Drop Meat Chunk
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Interactables/Drop Meat Chunk
+  Guid:
+    Data1: 968364945
+    Data2: 1285288779
+    Data3: -1297164918
+    Data4: 1985942020
+  Banks:
+  - {fileID: 3552097185714181566}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 300
+--- !u!114 &-4391124623456793620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Interactables/Drop Meat
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Interactables/Drop Meat
+  Guid:
+    Data1: 730289984
+    Data2: 1324493203
+    Data3: -1514348885
+    Data4: -727095758
+  Banks:
+  - {fileID: 3552097185714181566}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 300
+--- !u!114 &-1532341178755372087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Cooking/Cooking Done
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Cooking/Cooking Done
+  Guid:
+    Data1: -1683436038
+    Data2: 1178860271
+    Data3: 1004737186
+    Data4: 1965391386
+  Banks:
+  - {fileID: 3552097185714181566}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 421
+--- !u!114 &-1050866607601389692
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -257,7 +201,7 @@ MonoBehaviour:
     Data3: -1570912066
     Data4: -1018595076
   Banks:
-  - {fileID: -4977907771567204158}
+  - {fileID: 3552097185714181566}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -278,63 +222,63 @@ MonoBehaviour:
   m_Name: FMODStudioCache
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EventCache
   EditorBanks:
-  - {fileID: 7540292967650108511}
-  - {fileID: -4977907771567204158}
+  - {fileID: -8446126229709856094}
+  - {fileID: 3552097185714181566}
   EditorEvents:
-  - {fileID: -5375351179365396144}
-  - {fileID: -1797550393145094385}
-  - {fileID: -34915931699511741}
-  - {fileID: -9164583705765624221}
-  - {fileID: -582049880382265176}
-  - {fileID: 3540687991215245255}
-  - {fileID: 269045308435630600}
-  - {fileID: 391358684401195236}
-  - {fileID: -1947403757884793787}
-  - {fileID: -4853021387591427294}
-  - {fileID: 2993672849296360276}
-  - {fileID: -1153557089802018277}
-  - {fileID: -2618255240244612378}
-  - {fileID: 556930666039181734}
-  - {fileID: 1671692949129137828}
+  - {fileID: 7605241816358505204}
+  - {fileID: 6774357521237450457}
+  - {fileID: 2359362888115136166}
+  - {fileID: -7380469302259604336}
+  - {fileID: -4391124623456793620}
+  - {fileID: -9035104835552072738}
+  - {fileID: 6443469001602434252}
+  - {fileID: -1050866607601389692}
+  - {fileID: -5147506630788825058}
+  - {fileID: 141227584823747144}
+  - {fileID: 344004864473937388}
+  - {fileID: 6943976088764710573}
+  - {fileID: 2818743668965005451}
+  - {fileID: -5150470179594857851}
+  - {fileID: -1532341178755372087}
   EditorParameters: []
   MasterBanks:
-  - {fileID: -4977907771567204158}
+  - {fileID: 3552097185714181566}
   StringsBanks:
-  - {fileID: 7540292967650108511}
+  - {fileID: -8446126229709856094}
   cacheVersion: 131858
-  cacheTime: 639307613740000000
+  cacheTime: 639325837620000000
   SerializableEventsDict:
-  - key: event:/Music/Music System
+  - key: event:/Interactables/Drop Cheese
     index: 0
-  - key: event:/Ambiance/Room Tone
+  - key: event:/Interactables/Drop Veggie
     index: 1
-  - key: event:/Player/Footstep
+  - key: event:/Cooking/Hot Dog Placement
     index: 2
   - key: event:/Interactables/Item Drop
     index: 3
-  - key: event:/Interactables/Item Pickup
-    index: 4
-  - key: event:/Cooking/Hot Dog Placement
-    index: 5
-  - key: event:/Cooking/Cooking
-    index: 6
-  - key: event:/Cooking/Meat Placement
-    index: 7
-  - key: event:/Interactables/Drop Cheese
-    index: 8
-  - key: event:/Interactables/Drop Veggie
-    index: 9
   - key: event:/Interactables/Drop Meat
-    index: 10
+    index: 4
   - key: event:/Interactables/Drop Potato
-    index: 11
+    index: 5
   - key: event:/Interactables/Drop Bread
-    index: 12
+    index: 6
+  - key: event:/Player/Footstep
+    index: 7
   - key: event:/Interactables/Drop Meat Chunk
+    index: 8
+  - key: event:/Music/Music System
+    index: 9
+  - key: event:/Interactables/Item Pickup
+    index: 10
+  - key: event:/Cooking/Cooking
+    index: 11
+  - key: event:/Ambiance/Room Tone
+    index: 12
+  - key: event:/Cooking/Meat Placement
     index: 13
   - key: event:/Cooking/Cooking Done
     index: 14
---- !u!114 &269045308435630600
+--- !u!114 &141227584823747144
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -344,24 +288,26 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Cooking/Cooking
+  m_Name: event:/Music/Music System
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Cooking/Cooking
+  Path: event:/Music/Music System
   Guid:
-    Data1: 1694638510
-    Data2: 1107382592
-    Data3: 1496660352
-    Data4: 480878751
+    Data1: 434321576
+    Data2: 1095775333
+    Data3: 2122919614
+    Data4: -1812575622
   Banks:
-  - {fileID: -4977907771567204158}
+  - {fileID: 3552097185714181566}
   IsStream: 1
   Is3D: 0
-  IsOneShot: 1
-  Parameters: []
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 7670120612314465616}
+  - {fileID: 7183555636694309248}
   MinDistance: 1
   MaxDistance: 20
-  Length: 9000
---- !u!114 &391358684401195236
+  Length: 306809
+--- !u!114 &344004864473937388
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -371,105 +317,24 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Cooking/Meat Placement
+  m_Name: event:/Interactables/Item Pickup
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Cooking/Meat Placement
+  Path: event:/Interactables/Item Pickup
   Guid:
-    Data1: -1726425391
-    Data2: 1282327858
-    Data3: -952139871
-    Data4: 1508425796
+    Data1: -2085865302
+    Data2: 1140521737
+    Data3: 2142299029
+    Data4: -1125857460
   Banks:
-  - {fileID: -4977907771567204158}
+  - {fileID: 3552097185714181566}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 300
---- !u!114 &556930666039181734
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Interactables/Drop Meat Chunk
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Interactables/Drop Meat Chunk
-  Guid:
-    Data1: 968364945
-    Data2: 1285288779
-    Data3: -1297164918
-    Data4: 1985942020
-  Banks:
-  - {fileID: -4977907771567204158}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 300
---- !u!114 &1671692949129137828
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Cooking/Cooking Done
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Cooking/Cooking Done
-  Guid:
-    Data1: -1683436038
-    Data2: 1178860271
-    Data3: 1004737186
-    Data4: 1965391386
-  Banks:
-  - {fileID: -4977907771567204158}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 421
---- !u!114 &2993672849296360276
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Interactables/Drop Meat
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Interactables/Drop Meat
-  Guid:
-    Data1: 730289984
-    Data2: 1324493203
-    Data3: -1514348885
-    Data4: -727095758
-  Banks:
-  - {fileID: -4977907771567204158}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 300
---- !u!114 &3540687991215245255
+  Length: 240
+--- !u!114 &2359362888115136166
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -488,7 +353,7 @@ MonoBehaviour:
     Data3: 1199200147
     Data4: 1815240543
   Banks:
-  - {fileID: -4977907771567204158}
+  - {fileID: 3552097185714181566}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -496,7 +361,135 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 650
---- !u!114 &4174194140711458891
+--- !u!114 &2818743668965005451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambiance/Room Tone
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambiance/Room Tone
+  Guid:
+    Data1: 1765605321
+    Data2: 1288938533
+    Data3: -1000343921
+    Data4: 1603941509
+  Banks:
+  - {fileID: 3552097185714181566}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60000
+--- !u!114 &3552097185714181566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: CosmicCravingsFMOD/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639325837620000000
+  FileSizes:
+  - Name: Desktop
+    Value: 6050336
+  Exists: 1
+--- !u!114 &6443469001602434252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Interactables/Drop Bread
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Interactables/Drop Bread
+  Guid:
+    Data1: -1553811096
+    Data2: 1159731246
+    Data3: -162792535
+    Data4: 1513329875
+  Banks:
+  - {fileID: 3552097185714181566}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 110
+--- !u!114 &6774357521237450457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Interactables/Drop Veggie
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Interactables/Drop Veggie
+  Guid:
+    Data1: -2104256208
+    Data2: 1210524935
+    Data3: -1311737705
+    Data4: 900359002
+  Banks:
+  - {fileID: 3552097185714181566}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 110
+--- !u!114 &6943976088764710573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Cooking/Cooking
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Cooking/Cooking
+  Guid:
+    Data1: 1694638510
+    Data2: 1107382592
+    Data3: 1496660352
+    Data4: 480878751
+  Banks:
+  - {fileID: 3552097185714181566}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 9000
+--- !u!114 &7183555636694309248
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -520,7 +513,34 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
---- !u!114 &5387879613840435909
+--- !u!114 &7605241816358505204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Interactables/Drop Cheese
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Interactables/Drop Cheese
+  Guid:
+    Data1: -1470187227
+    Data2: 1265744823
+    Data3: -1086352762
+    Data4: 1715450324
+  Banks:
+  - {fileID: 3552097185714181566}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 140
+--- !u!114 &7670120612314465616
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -543,24 +563,4 @@ MonoBehaviour:
   Type: 1
   IsGlobal: 0
   Labels: []
-  Exists: 1
---- !u!114 &7540292967650108511
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.strings.bank
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
-  Path: CosmicCravingsFMOD/Build/Desktop/Master.strings.bank
-  Name: Master.strings
-  StudioPath: bank:/Master.strings
-  lastModified: 639307613740000000
-  FileSizes:
-  - Name: Desktop
-    Value: 1548
   Exists: 1

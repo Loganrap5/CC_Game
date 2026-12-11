@@ -12,18 +12,8 @@ PluginImporter:
   validateReferences: 1
   platformData:
     Any:
-      enabled: 0
+      enabled: 1
       settings: {}
-    Editor:
-      enabled: 1
-      settings:
-        CPU: ARM64
-        DefaultValueInitialized: true
-        OS: Windows
-    Win64:
-      enabled: 1
-      settings:
-        CPU: ARM64
   userData: 
   assetBundleName: 
   assetBundleVariant: 
