@@ -100,6 +100,15 @@ public partial class @Movement: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""Exit Scene"",
+                    ""type"": ""Button"",
+                    ""id"": ""11eb42e7-5cd4-4d82-be6a-efd51d8bbca6"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -168,6 +177,17 @@ public partial class @Movement: IInputActionCollection2, IDisposable
                     ""action"": ""Move"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8fd44e4c-4c83-42b1-86ca-5cab838f07e0"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Exit Scene"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -177,6 +197,7 @@ public partial class @Movement: IInputActionCollection2, IDisposable
         // Inputs
         m_Inputs = asset.FindActionMap("Inputs", throwIfNotFound: true);
         m_Inputs_Move = m_Inputs.FindAction("Move", throwIfNotFound: true);
+        m_Inputs_ExitScene = m_Inputs.FindAction("Exit Scene", throwIfNotFound: true);
     }
 
     ~@Movement()
@@ -258,6 +279,7 @@ public partial class @Movement: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Inputs;
     private List<IInputsActions> m_InputsActionsCallbackInterfaces = new List<IInputsActions>();
     private readonly InputAction m_Inputs_Move;
+    private readonly InputAction m_Inputs_ExitScene;
     /// <summary>
     /// Provides access to input actions defined in input action map "Inputs".
     /// </summary>
@@ -273,6 +295,10 @@ public partial class @Movement: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Inputs/Move".
         /// </summary>
         public InputAction @Move => m_Wrapper.m_Inputs_Move;
+        /// <summary>
+        /// Provides access to the underlying input action "Inputs/ExitScene".
+        /// </summary>
+        public InputAction @ExitScene => m_Wrapper.m_Inputs_ExitScene;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -302,6 +328,9 @@ public partial class @Movement: IInputActionCollection2, IDisposable
             @Move.started += instance.OnMove;
             @Move.performed += instance.OnMove;
             @Move.canceled += instance.OnMove;
+            @ExitScene.started += instance.OnExitScene;
+            @ExitScene.performed += instance.OnExitScene;
+            @ExitScene.canceled += instance.OnExitScene;
         }
 
         /// <summary>
@@ -316,6 +345,9 @@ public partial class @Movement: IInputActionCollection2, IDisposable
             @Move.started -= instance.OnMove;
             @Move.performed -= instance.OnMove;
             @Move.canceled -= instance.OnMove;
+            @ExitScene.started -= instance.OnExitScene;
+            @ExitScene.performed -= instance.OnExitScene;
+            @ExitScene.canceled -= instance.OnExitScene;
         }
 
         /// <summary>
@@ -363,5 +395,12 @@ public partial class @Movement: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMove(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Exit Scene" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnExitScene(InputAction.CallbackContext context);
     }
 }

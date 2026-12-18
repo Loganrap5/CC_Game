@@ -1,6 +1,7 @@
 using FMODUnity;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 
 public class PlayerMovement : MonoBehaviour
@@ -53,6 +54,11 @@ public class PlayerMovement : MonoBehaviour
         verticalVelocity += gravity * Time.deltaTime;
 
         characterController.Move(Vector3.up * verticalVelocity * Time.deltaTime);
+    }
+
+    public void OnEscape(InputAction.CallbackContext context)
+    {
+        SceneManager.LoadScene("StartMenu");
     }
 
     public void OnInteract(InputAction.CallbackContext context)
