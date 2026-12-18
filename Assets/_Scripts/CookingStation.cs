@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CookingStation : MonoBehaviour
 {
@@ -36,8 +37,16 @@ public class CookingStation : MonoBehaviour
     public Transform finishedFoodSpot;
     private GameObject finishedFood;
 
+    [Header("Progress Bar")]
+    public Image progressBar;
+    public Canvas canvas;
+
     private void Start()
     {
+        //Make the hidden lists match however many spots are set in the inspector
+        spawnedIngredients = new GameObject[ingredientSpots.Length];
+        ingredientSlots = new ItemSO[ingredientSpots.Length];
+
         if (gameManager == null)
             gameManager = FindFirstObjectByType<GameManager>();
 
@@ -59,6 +68,36 @@ public class CookingStation : MonoBehaviour
             cookInteraction.OnComplete += CookPressed;
             cookInteraction.requiredTimeProvider = GetCookTime;
             cookInteraction.canInteractCheck = HasEmptyHands;
+        }
+
+        //Bar starts hidden, same as the cutting board
+        if (canvas != null)
+        {
+            canvas.gameObject.SetActive(false);
+        }
+    }
+
+    private void Update()
+    {
+        if (canvas == null || progressBar == null) return;
+
+        //Whichever hold does the cooking. The cook object if theres one, otherwise the box itself
+        HoldInteraction cookHold = interaction;
+        if (cookInteraction != null)
+        {
+            cookHold = cookInteraction;
+        }
+
+        //Only show while actually cooking. Placing is instant (0 time) so it never shows for that
+        if (cookHold.interacting && cookHold.requiredTime > 0f)
+        {
+            canvas.gameObject.SetActive(true);
+
+            progressBar.fillAmount = cookHold.timer / cookHold.requiredTime;
+        }
+        else
+        {
+            canvas.gameObject.SetActive(false);
         }
     }
 
@@ -99,12 +138,16 @@ public class CookingStation : MonoBehaviour
 
     private bool CanUseBox(Player p)
     {
+        //Tools like the knife cant go on the station
+        if (p.IsHoldingTool()) return false;
+
         return p.carriedItem != null || addedIngredients.Count > 0;
     }
 
     private bool IsCarryingSomething(Player p)
     {
-        return p.carriedItem != null;
+        //Tools like the knife cant go on the station
+        return p.carriedItem != null && !p.IsHoldingTool();
     }
 
     private bool HasEmptyHands(Player p)
@@ -178,6 +221,10 @@ public class CookingStation : MonoBehaviour
             Item item = interaction.player.carriedItem.GetComponent<Item>();
 
             if (item == null)
+                return;
+
+            //Tools like the knife cant go on the station
+            if (item.itemData != null && item.itemData.isTool)
                 return;
 
             if (AddIngredient(item.itemData))

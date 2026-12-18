@@ -142,6 +142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91be763cb94c90d42850d541ccd61a3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupInteraction
+  tapTime: 0.25
   itemPickup:
     Guid:
       Data1: -2085865302
@@ -162,6 +163,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemData: {fileID: 11400000, guid: 2db75cbed1565324d9183ee743aa8dbb, type: 2}
+  madeWith: []
 --- !u!54 &4323986562259806409
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -267,7 +269,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d7eb789818f888b40889fae82acc3262, type: 2}
+  - {fileID: 2100000, guid: 16cd472d808989b4c93d5fcea5d2b2b9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

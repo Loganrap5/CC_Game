@@ -238,8 +238,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4219299, y: 0.6689734, z: 0.42659873}
-  m_Center: {x: 0.0039591077, y: 0.16551326, z: 0.008411211}
+  m_Size: {x: 0.4219299, y: 0.37694326, z: 0.42659873}
+  m_Center: {x: 0.0039591077, y: 0.019498384, z: 0.008411211}
 --- !u!54 &6378613486555361323
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -291,6 +291,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91be763cb94c90d42850d541ccd61a3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupInteraction
+  tapTime: 0.25
   itemPickup:
     Guid:
       Data1: -2085865302
@@ -311,6 +312,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemData: {fileID: 11400000, guid: ae7257b9371520147b848ad6817fd48a, type: 2}
+  madeWith: []
 --- !u!114 &4661307869695501968
 MonoBehaviour:
   m_ObjectHideFlags: 0

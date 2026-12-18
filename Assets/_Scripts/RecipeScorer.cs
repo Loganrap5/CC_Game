@@ -142,7 +142,8 @@ public static class RecipeScorer
 
             bool swapped = false;
 
-            for (int i = 0; i < result.Count; i++)
+            //Only the recipe's own ingredients can be swapped, not extras added on the end
+            for (int i = 0; i < replaced.Length; i++)
             {
                 if (replaced[i] || !InSameFamily(result[i], change, families))
                     continue;

@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 2787605969152547988}
   - component: {fileID: 1842588573045534390}
   - component: {fileID: 2981938654984023276}
-  - component: {fileID: 7550951101056137908}
   - component: {fileID: 2938502809054986756}
   - component: {fileID: -3486838127583575464}
   - component: {fileID: 7218114812822019762}
@@ -157,19 +156,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52ed72a0959c3e64db61cc88aa6c03df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
---- !u!114 &7550951101056137908
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6378769438446654006}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a4ab2efb4d4f304593f21db2b248ad3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PressInteraction
-  player: {fileID: 0}
 --- !u!114 &2938502809054986756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,6 +169,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemData: {fileID: 11400000, guid: f6d3f372dfdc83843ada295a733cd80a, type: 2}
+  madeWith: []
 --- !u!114 &-3486838127583575464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -195,6 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91be763cb94c90d42850d541ccd61a3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupInteraction
+  tapTime: 0.25
   itemPickup:
     Guid:
       Data1: -2085865302

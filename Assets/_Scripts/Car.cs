@@ -18,8 +18,9 @@ public class Car : MonoBehaviour
     [Tooltip("Quality at or above this plays the happy animation.")]
     [Range(0f, 1f)] public float happyThreshold = 0.6f;
 
+    //Trigger names in the characters animator controller
     public string happyTrigger = "Fulfilled";
-    public string unhappyTrigger = "Fulfilled";     //Change once you have an unhappy animation
+    public string unhappyTrigger = "Failed";
 
     public float lastScore;                         //0 - 1, just for debugging
 
@@ -49,7 +50,8 @@ public class Car : MonoBehaviour
 
     private bool CanTakeOrder(Player p)
     {
-        return p.carriedItem != null && !foodDelivered;
+        //Cant hand the knife (or any tool) to a customer
+        return p.carriedItem != null && !foodDelivered && !p.IsHoldingTool();
     }
 
     private void PlayCarHonk()
@@ -74,8 +76,12 @@ public class Car : MonoBehaviour
 
         if (carriedItem == null) return;
 
+        //Cant hand the knife (or any tool) to a customer
+        if (carriedItem.itemData != null && carriedItem.itemData.isTool) return;
+
         //Check if its the right dish (burger for a burger order etc)
-        bool rightDish = order != null && order.recipe != null && carriedItem.itemData == order.recipe.result;
+        //Uses Served As if the recipe has one (ex. cooked kebab), otherwise the recipe's Result
+        bool rightDish = order != null && order.recipe != null && carriedItem.itemData == order.recipe.ServedItem;
 
         if (!rightDish && !acceptWrongDish)
         {

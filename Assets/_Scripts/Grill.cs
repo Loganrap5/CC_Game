@@ -31,6 +31,10 @@ public class Grill : MonoBehaviour
     public List<GrillData> data = new List<GrillData>();
     public GrillData currentGrillData;
 
+    //What the item on the grill was made with (for crafted things like the kebab).
+    //Plain meat just has an empty list.
+    private List<ItemSO> madeWith = new List<ItemSO>();
+
     //FMOD
     [SerializeField] private EventReference cookingSFX;
     private EventInstance cookingInstance;
@@ -58,7 +62,8 @@ public class Grill : MonoBehaviour
 
     private bool CanUseGrill(Player p)
     {
-        return p.carriedItem != null && !populated;
+        //Tools like the knife cant go on the grill
+        return p.carriedItem != null && !populated && !p.IsHoldingTool();
     }
 
     private void Update()
@@ -104,8 +109,16 @@ public class Grill : MonoBehaviour
         if (item == null)
             return;
 
+        //Tools like the knife cant go on the grill
+        if (item.itemData != null && item.itemData.isTool)
+            return;
+
         //Spawn item on grill
         spawnedObject = Instantiate(item.itemData.obj, ingredientLoc.position, Quaternion.identity);
+
+        //Remember what it was made with, and put it on the item sitting on the grill
+        madeWith = new List<ItemSO>(interaction.player.carriedIngredients);
+        ApplyMadeWith();
 
         //Prevent object from moving
         spawnedObject.GetComponent<Rigidbody>().isKinematic = true;
@@ -127,6 +140,7 @@ public class Grill : MonoBehaviour
 
         //Remove item from player inventory
         interaction.player.carriedItem = null;
+        interaction.player.carriedIngredients = new List<ItemSO>();
 
         StartGrill();
     }
@@ -175,6 +189,9 @@ public class Grill : MonoBehaviour
         //Spawn new temp of meat
         spawnedObject = Instantiate(currentGrillData.meatStages[index].obj, ingredientLoc.position, Quaternion.identity);
 
+        //Keep what it was made with on the new stage too
+        ApplyMadeWith();
+
         //Prevent object from moving
         spawnedObject.GetComponent<Rigidbody>().isKinematic = true; 
 
@@ -203,6 +220,9 @@ public class Grill : MonoBehaviour
         //Unassign ItemSO reference
         itemRef = null;
 
+        //Grill is empty, forget what was on it
+        madeWith = new List<ItemSO>();
+
         //Reset index
         index = 0;
 
@@ -212,6 +232,19 @@ public class Grill : MonoBehaviour
 
         //Remove timer
         canvas.gameObject.SetActive(false);
+    }
+
+    //Puts the saved ingredient list on whatever is sitting on the grill
+    private void ApplyMadeWith()
+    {
+        if (spawnedObject == null) return;
+
+        Item grillItem = spawnedObject.GetComponent<Item>();
+
+        if (grillItem != null)
+        {
+            grillItem.madeWith = new List<ItemSO>(madeWith);
+        }
     }
 
     private void OnDestroy()                        

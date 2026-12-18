@@ -18,7 +18,14 @@ public class GameManager : MonoBehaviour
 
     public List<Item> masterItemList = new List<Item>();
 
+    [Header("Cars")]
+    [Tooltip("Car prefabs that can show up. Picked at random, but never the same one twice in a row.")]
+    public List<Car> carPrefabs = new List<Car>();
+
+    [Tooltip("Only used if Car Prefabs is empty.")]
     public Car car;
+
+    private int lastCarIndex = -1;
 
 
     [Header("Orders")]
@@ -231,12 +238,52 @@ public class GameManager : MonoBehaviour
         Debug.Log("Day over! " + carsHelped + " cars helped. Final rating: " + StarRating + " stars");
     }
 
+    //Picks a random car from Car Prefabs, skipping whichever one came last
+    private Car PickCarPrefab()
+    {
+        //No list set up, use the single car
+        if (carPrefabs.Count == 0) return car;
+
+        //Only one option so it has to repeat
+        if (carPrefabs.Count == 1)
+        {
+            lastCarIndex = 0;
+            return carPrefabs[0];
+        }
+
+        int index;
+
+        if (lastCarIndex < 0)
+        {
+            //First car of the day, anything goes
+            index = Random.Range(0, carPrefabs.Count);
+        }
+        else
+        {
+            //Pick from every car except the last one.
+            //Roll one less than the total, then skip over the last cars spot
+            index = Random.Range(0, carPrefabs.Count - 1);
+
+            if (index >= lastCarIndex)
+            {
+                index++;
+            }
+        }
+
+        lastCarIndex = index;
+
+        //Empty slot in the list, fall back to the single car
+        if (carPrefabs[index] == null) return car;
+
+        return carPrefabs[index];
+    }
+
     //Simple car loop
     public IEnumerator SpawnCarRoutine()
     {
         //First spawn car
         Quaternion spawnRotation = Quaternion.Euler(0f, 90f, 0f);
-        Car _car = Instantiate(car, carSpawnPoint.position, spawnRotation);
+        Car _car = Instantiate(PickCarPrefab(), carSpawnPoint.position, spawnRotation);
 
         //Give the car a reference so it can send its score back here
         _car.manager = this;

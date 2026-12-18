@@ -21,9 +21,53 @@ public class Player : MonoBehaviour
     public Transform eyes;
     public float dropRange = 1f;
 
+    [Header("Knife")]
+    [Tooltip("The knife model on the players hand. Shows up only while holding a knife.")]
+    public GameObject handKnife;
+
     private void Start()
     {
         movement = GetComponent<PlayerMovement>();
+    }
+
+    private void Update()
+    {
+        //Show the knife in the players hand only while they're holding one
+        if (handKnife != null)
+        {
+            bool show = IsHoldingKnife();
+
+            if (handKnife.activeSelf != show)
+            {
+                handKnife.SetActive(show);
+            }
+        }
+    }
+
+    //The item data of whatever the player is holding, or null if nothing
+    public ItemSO CarriedItemData()
+    {
+        if (carriedItem == null) return null;
+
+        Item item = carriedItem.GetComponent<Item>();
+
+        if (item == null) return null;
+
+        return item.itemData;
+    }
+
+    public bool IsHoldingKnife()
+    {
+        ItemSO data = CarriedItemData();
+
+        return data != null && data.canCut;
+    }
+
+    public bool IsHoldingTool()
+    {
+        ItemSO data = CarriedItemData();
+
+        return data != null && data.isTool;
     }
 
     public void DropItem()    // TODO -- Right now it just drops the first item in line in the inventory, or wont if its empty. will change later.

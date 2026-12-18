@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a5bb66d1d0949a4d8b8c6349a2f72bc, type: 3}
+  m_Name: Meteor Skewer Recipe
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeData
+  recipeName: Meteor Skewer
+  ingredients:
+  - {fileID: 11400000, guid: f21bca91067f64e408b7e3c6317ca90a, type: 2}
+  - {fileID: 11400000, guid: 8b693cf07eeb8534cbbe0b32b697b237, type: 2}
+  requiredIngredients:
+  - {fileID: 11400000, guid: f21bca91067f64e408b7e3c6317ca90a, type: 2}
+  - {fileID: 11400000, guid: 8b693cf07eeb8534cbbe0b32b697b237, type: 2}
+  requireExactVersion: 0
+  result: {fileID: 11400000, guid: 0dbdabef33c6ad84b9fe8cd33cfe402c, type: 2}
+  servedAs: {fileID: 11400000, guid: a9c677d4d7648b241987f6ebb967e6c1, type: 2}

@@ -17,4 +17,19 @@ public class RecipeData : ScriptableObject
     public bool requireExactVersion = false;
 
     public ItemSO result;
+
+    [Tooltip("Optional. What the customer has to be given, if its not the Result itself " +
+             "(ex. Result = Raw Kebab, Served As = Cooked Kebab after grilling). Leave empty to serve the Result.")]
+    public ItemSO servedAs;
+
+    //What the customer needs to be handed for this recipe
+    public ItemSO ServedItem
+    {
+        get
+        {
+            if (servedAs != null) return servedAs;
+
+            return result;
+        }
+    }
 }

@@ -32,7 +32,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4285137000514210214}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -17.987585, y: -3.936463, z: -25.26099}
   m_LocalScale: {x: 20.668898, y: 20.668898, z: 20.668898}
   m_ConstrainProportionsScale: 0
@@ -115,8 +115,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.05381446, y: 0.14953963, z: 0.08209252}
-  m_Center: {x: 0.0006819112, y: 0.05723943, z: 0.0017230121}
+  m_Size: {x: 0.05381446, y: 0.072981074, z: 0.08209252}
+  m_Center: {x: 0.0006819112, y: 0.018960161, z: 0.0017230121}
 --- !u!54 &2495891903675441594
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -168,6 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91be763cb94c90d42850d541ccd61a3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupInteraction
+  tapTime: 0.25
   itemPickup:
     Guid:
       Data1: -2085865302
@@ -188,6 +189,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemData: {fileID: 11400000, guid: 9c40cef980d8a574daa49cb63bffb035, type: 2}
+  madeWith: []
 --- !u!114 &9123897472583329878
 MonoBehaviour:
   m_ObjectHideFlags: 0

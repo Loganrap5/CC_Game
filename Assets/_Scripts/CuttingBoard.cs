@@ -33,6 +33,9 @@ public class CuttingBoard : MonoBehaviour
 
         interaction.OnComplete += PlaceItemOnBoard;
 
+        //This is the only hold that should use the chopping animation
+        interaction.playChopAnimation = true;
+
         //Tells the Interactor when the board can be used
         interaction.canInteractCheck = CanUseBoard;
 
@@ -67,16 +70,23 @@ public class CuttingBoard : MonoBehaviour
         }
     }
 
-    //Carrying something - only usable if the board is empty (to place it)
-    //Empty hands - only usable if theres something left to cut
+    //Holding the knife - only usable if theres something left to cut
+    //Holding an ingredient - only usable if the board is empty (to place it)
+    //Empty hands - not usable, you need the knife to cut (picking up the ingredient is handled by the ingredient itself)
     private bool CanUseBoard(Player p)
     {
-        if (p.carriedItem != null)
+        if (p.IsHoldingKnife())
         {
-            return !populated;
+            return CanCut;
         }
 
-        return CanCut;
+        if (p.carriedItem != null)
+        {
+            //Tools cant be placed on the board
+            return !populated && !p.IsHoldingTool();
+        }
+
+        return false;
     }
 
     public void PlaceItemOnBoard()
@@ -86,6 +96,9 @@ public class CuttingBoard : MonoBehaviour
         if (!populated)// && interaction.player.carriedItem == itemRef)
         {
             if (interaction.player.carriedItem == null) return;
+
+            //Cant put the knife (or any tool) on the board
+            if (interaction.player.IsHoldingTool()) return;
             
 
             Item item = interaction.player.carriedItem.GetComponent<Item>();
@@ -122,6 +135,9 @@ public class CuttingBoard : MonoBehaviour
         else if(populated)
         {
             if (!CanCut) return;
+
+            //Need the knife to cut
+            if (!interaction.player.IsHoldingKnife()) return;
             //Spawn next type until complete.
             index++;
 

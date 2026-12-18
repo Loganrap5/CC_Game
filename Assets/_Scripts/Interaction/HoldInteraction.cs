@@ -15,6 +15,11 @@ public class HoldInteraction : Interaction
     //(instant when placing an ingredient, longer when cooking)
     public System.Func<Player, float> requiredTimeProvider;
 
+    //Only the cutting board turns this on (CuttingBoard.cs does it in Start).
+    //Doors, the cooking station etc. leave it off so the player doesnt do the chopping animation.
+    [Tooltip("Plays the player's chopping animation while holding. The cutting board turns this on by itself.")]
+    public bool playChopAnimation = false;
+
     public override void StartInteraction(Player _player)
     {
         this.player = _player;
@@ -28,7 +33,11 @@ public class HoldInteraction : Interaction
         interacting = true;
 
         player.isHoldingDown = true;
-        player.movement.animator.SetBool("Holding", player.isHoldingDown);
+
+        if (playChopAnimation)
+        {
+            player.movement.animator.SetBool("Holding", true);
+        }
     }
 
     public override void UpdateInteraction()
@@ -62,7 +71,11 @@ public class HoldInteraction : Interaction
         timer = 0f;
 
         player.isHoldingDown = false;
-        player.movement.animator.SetBool("Holding", player.isHoldingDown);
+
+        if (playChopAnimation)
+        {
+            player.movement.animator.SetBool("Holding", false);
+        }
 
         //reset progress bar here
 
@@ -76,7 +89,11 @@ public class HoldInteraction : Interaction
 
         interacting = false;
         player.isHoldingDown = false;
-        player.movement.animator.SetBool("Holding", player.isHoldingDown);
+
+        if (playChopAnimation)
+        {
+            player.movement.animator.SetBool("Holding", false);
+        }
 
 
 

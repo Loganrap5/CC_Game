@@ -57,7 +57,8 @@ public class PickupInteraction : Interaction
             return;
 
         //If its on a cutting board and can still be cut, wait and see if its a tap (pick up) or a hold (cut)
-        if (cuttingBoard != null && cuttingBoard.CanCut)
+        //Only happens while holding the knife, so with empty hands this always just picks the ingredient up
+        if (cuttingBoard != null && cuttingBoard.CanCut && player.IsHoldingKnife())
         {
             holdingPlayer = player;
             holdTimer = 0f;
